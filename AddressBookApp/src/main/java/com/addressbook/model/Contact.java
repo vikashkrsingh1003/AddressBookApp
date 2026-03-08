@@ -1,5 +1,7 @@
 package com.addressbook.model;
 
+import java.util.Objects;
+
 public class Contact {
 
 	private String firstName;
@@ -12,8 +14,7 @@ public class Contact {
 	private String email;
 
 	// Constructor
-	public Contact(String firstName, String lastName, String address, String city, String state, String zip,
-			String phoneNumber, String email) {
+	public Contact(String firstName2, String lastName2, String address2, String city2, String state2, String zip2, String phone, String email2) {
 
 		this.firstName = firstName;
 		this.lastName = lastName;
@@ -59,6 +60,17 @@ public class Contact {
 	}
 
 	// Setters
+	
+	public void setFirstName(String firstName) {
+	
+		this.firstName = firstName;
+		
+	}
+	public void setLastName(String lastName) {
+		
+		this.lastName = lastName;
+		
+	}
 	public void setAddress(String address) {
 		this.address = address;
 	}
@@ -83,9 +95,24 @@ public class Contact {
 		this.email = email;
 	}
 
+	@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Contact)) return false;
+        Contact contact = (Contact) o;
+        return firstName.equalsIgnoreCase(contact.firstName) &&
+                lastName.equalsIgnoreCase(contact.lastName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(firstName.toLowerCase(), lastName.toLowerCase());
+    }
 	// Print contact
 	@Override
 	public String toString() {
 		return firstName + " " + lastName + " " + address + " " + city + " " + state;
 	}
+
+	
 }

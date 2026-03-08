@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 import com.addressbook.model.Contact;
 
-
 public class AddressBook {
     ArrayList<Contact> contactList = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
@@ -16,6 +15,15 @@ public class AddressBook {
 
         System.out.println("Enter Last Name:");
         String lastName = sc.nextLine();
+
+        Contact newContact = new Contact(lastName, lastName, lastName, lastName, lastName, lastName, lastName, lastName);
+        newContact.setFirstName(firstName);
+        newContact.setLastName(lastName);
+
+        if (contactList.contains(newContact)) {
+            System.out.println("Contact already exists with name " + firstName + " " + lastName);
+            return;
+        }
 
         System.out.println("Enter Address:");
         String address = sc.nextLine();
