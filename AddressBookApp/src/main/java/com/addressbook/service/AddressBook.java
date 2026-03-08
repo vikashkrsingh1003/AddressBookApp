@@ -73,17 +73,15 @@ public class AddressBook {
         }
         System.out.println("Contact not found.");
     }
-    public void deleteContact() {
 
+    public void deleteContact() {
         System.out.println("Enter the First Name of the contact to delete:");
         String name = sc.nextLine();
 
         for (int i = 0; i < contactList.size(); i++) {
 
             if (contactList.get(i).getFirstName().equalsIgnoreCase(name)) {
-
                 contactList.remove(i);
-
                 System.out.println("Contact deleted successfully!");
                 return;
             }
@@ -92,4 +90,13 @@ public class AddressBook {
         System.out.println("Contact not found.");
     }
 
+    public void displayContacts() {
+        if (contactList.isEmpty()) {
+            System.out.println("No contacts available.");
+            return;
+        }
+        for (Contact contact : contactList) {
+            System.out.println(contact);
+        }
+    }
 }
