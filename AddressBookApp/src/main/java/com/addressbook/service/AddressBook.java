@@ -1,18 +1,18 @@
 package com.addressbook.service;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+
 
 import com.addressbook.model.Contact;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 public class AddressBook {
     ArrayList<Contact> contactList = new ArrayList<>();
@@ -237,6 +237,34 @@ public class AddressBook {
         } 
         catch (Exception e) {
             System.out.println("Error");
+        }
+    }
+    
+    public void writeToJSON() {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        try {
+            FileWriter writer = new FileWriter("AddressBook.json");
+            gson.toJson(contactList, writer);
+            writer.close();
+            System.out.println("Contacts written to JSON successfully.");
+        } 
+        catch (IOException e) {
+            System.out.println("Error writing JSON file.");
+        }
+    }
+    
+    public void readFromJSON() {
+        Gson gson = new Gson();
+        try {
+            FileReader reader = new FileReader("AddressBook.json");
+            Contact[] contacts = gson.fromJson(reader, Contact[].class);
+            for (Contact contact : contacts) {
+                System.out.println(contact);
+            }
+            reader.close();
+        }
+        catch (Exception e) {
+            System.out.println("Error reading JSON file.");
         }
     }
 }
