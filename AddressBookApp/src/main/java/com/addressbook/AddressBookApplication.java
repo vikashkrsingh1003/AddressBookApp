@@ -1,6 +1,7 @@
 package com.addressbook;
 
 import com.addressbook.model.Contact;
+import com.addressbook.repository.AddressBookRepository;
 import com.addressbook.service.AddressBook;
 import com.addressbook.service.AddressBookManager;
 
@@ -18,6 +19,7 @@ public class AddressBookApplication {
 		System.out.println("Welcome to Address Book Program");
 		Scanner sc = new Scanner(System.in);
 		AddressBookManager manager = new AddressBookManager();
+		AddressBookRepository addressBookRepository = new AddressBookRepository();
 
 		while (true) {
 			System.out.println("1 Create Address Book");
@@ -55,7 +57,9 @@ public class AddressBookApplication {
 					System.out.println("12 Read Contacts To CSV");
 					System.out.println("13 Write Contacts To JSON");
 					System.out.println("14 Read Contacts From JSON");
-					System.out.println("15 Exit");
+					System.out.println("15 Add Contact To Database");
+					System.out.println("16 Retrieve from Database");
+					System.out.println("17 Exit");
 					
 					int option = sc.nextInt();
 					sc.nextLine();
@@ -122,8 +126,16 @@ public class AddressBookApplication {
 					else if (option == 14) {
 					    book.readFromJSON();
 					}
-
+					
 					else if (option == 15) {
+						addressBookRepository.addContact();
+					}
+					
+					else if (option == 16) {
+						addressBookRepository.retrieveContacts();
+					}
+
+					else if (option == 17) {
 					    break;
 					}
 				}
